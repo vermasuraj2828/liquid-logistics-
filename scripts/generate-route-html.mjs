@@ -722,9 +722,12 @@ if (fs.existsSync(sitemapPath)) {
 const notFoundNavHtml = NAV_LINKS.map(
   (link) => `<a href="${escapeAttr(link.href)}">${escapeHtml(link.label)}</a>`
 ).join(' ');
-const notFoundBody = `<header><nav aria-label="Primary navigation">${notFoundNavHtml}</nav></header><main><h1>Page Not Found</h1><p>The requested SSV Logistics URL could not be found. Browse our chemical tanker routes, safety standards, blog guides, or contact dispatch.</p><p><a href="${ORIGIN}/">Return to SSV Logistics Home</a></p></main><footer><p>© 2026 SSV Logistics · Plot 42, Sector 19C, Vashi, Navi Mumbai 400705</p></footer>`;
+const notFoundListHtml = NAV_LINKS.map(
+  (link) => `<li><a href="${escapeAttr(link.href)}">${escapeHtml(link.label)}</a></li>`
+).join('');
+const notFoundBody = `<header><nav aria-label="Primary navigation">${notFoundNavHtml}</nav></header><main><h1>404 — This dispatch route does not exist.</h1><p>The requested SSV Logistics URL could not be found. It may have moved to a clean URL or been mistyped.</p><p><a href="${ORIGIN}/">Return Home</a> · <a href="${ORIGIN}/chemical-tanker-routes">Explore Tanker Routes</a></p><section><h2>Valid SSV Logistics pages</h2><ul>${notFoundListHtml}</ul></section><section><h2>24/7 Dispatch Help</h2><p><a href="tel:+912248903140">+91 22 4890 3140</a> · <a href="mailto:dispatch@svlogistics.in">dispatch@svlogistics.in</a></p></section></main><footer><p>© 2026 SSV Logistics · Plot 42, Sector 19C, Vashi, Navi Mumbai 400705</p></footer>`;
 const notFoundHtml = template
-  .replace(/<title>[\s\S]*?<\/title>/, '<title>Page Not Found | SSV Logistics</title>')
+  .replace(/<title>[\s\S]*?<\/title>/, '<title>404 — Page Not Found | SSV Logistics</title>')
   .replace(
     /<meta\s+name="description"\s+content="[^"]*"\s*\/>/,
     '<meta name="description" content="The requested SSV Logistics page URL could not be found. Browse our chemical tanker routes, safety standards, blog guides, or contact dispatch." />'
@@ -737,11 +740,11 @@ const notFoundHtml = template
   .replace(/\s*<meta\s+property="og:url"\s+content="[^"]*"\s*\/>/, '')
   .replace(
     /<meta\s+property="og:title"\s+content="[^"]*"\s*\/>/,
-    '<meta property="og:title" content="Page Not Found | SSV Logistics" />'
+    '<meta property="og:title" content="404 — Page Not Found | SSV Logistics" />'
   )
   .replace(
     /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/>/,
-    '<meta name="twitter:title" content="Page Not Found | SSV Logistics" />'
+    '<meta name="twitter:title" content="404 — Page Not Found | SSV Logistics" />'
   )
   .replace(
     /\s*<script id="ssv-structured-data" type="application\/ld\+json">[\s\S]*?<\/script>/,
