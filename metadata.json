@@ -1,0 +1,6 @@
+{
+  "name": "SV Logistics",
+  "description": "Dedicated PESO-approved SS-316L chemical tanker logistics across Western India linking JNPT and Taloja MIDC to Gujarat and Pune.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
