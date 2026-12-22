@@ -718,4 +718,37 @@ if (fs.existsSync(sitemapPath)) {
   }
 }
 
-console.log(`Pre-rendered ${routes.length} complete SEO HTML pages and verified sitemap parity.`);
+// Generate a clean true 404 page with noindex, follow and no canonical pointing to "/"
+const notFoundNavHtml = NAV_LINKS.map(
+  (link) => `<a href="${escapeAttr(link.href)}">${escapeHtml(link.label)}</a>`
+).join(' ');
+const notFoundBody = `<header><nav aria-label="Primary navigation">${notFoundNavHtml}</nav></header><main><h1>Page Not Found</h1><p>The requested SSV Logistics URL could not be found. Browse our chemical tanker routes, safety standards, blog guides, or contact dispatch.</p><p><a href="${ORIGIN}/">Return to SSV Logistics Home</a></p></main><footer><p>© 2026 SSV Logistics · Plot 42, Sector 19C, Vashi, Navi Mumbai 400705</p></footer>`;
+const notFoundHtml = template
+  .replace(/<title>[\s\S]*?<\/title>/, '<title>Page Not Found | SSV Logistics</title>')
+  .replace(
+    /<meta\s+name="description"\s+content="[^"]*"\s*\/>/,
+    '<meta name="description" content="The requested SSV Logistics page URL could not be found. Browse our chemical tanker routes, safety standards, blog guides, or contact dispatch." />'
+  )
+  .replace(
+    /<meta\s+name="robots"\s+content="[^"]*"\s*\/>/,
+    '<meta name="robots" content="noindex, follow" />'
+  )
+  .replace(/\s*<link\s+rel="canonical"\s+href="[^"]*"\s*\/>/, '')
+  .replace(/\s*<meta\s+property="og:url"\s+content="[^"]*"\s*\/>/, '')
+  .replace(
+    /<meta\s+property="og:title"\s+content="[^"]*"\s*\/>/,
+    '<meta property="og:title" content="Page Not Found | SSV Logistics" />'
+  )
+  .replace(
+    /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/>/,
+    '<meta name="twitter:title" content="Page Not Found | SSV Logistics" />'
+  )
+  .replace(
+    /\s*<script id="ssv-structured-data" type="application\/ld\+json">[\s\S]*?<\/script>/,
+    ''
+  )
+  .replace('<div id="root"></div>', `<div id="root">${notFoundBody}</div>`);
+
+fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml, 'utf8');
+
+console.log(`Pre-rendered ${routes.length} complete SEO HTML pages + 404.html and verified sitemap parity.`);

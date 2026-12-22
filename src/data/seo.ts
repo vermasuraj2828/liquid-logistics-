@@ -291,6 +291,10 @@ export function applyDocumentSeo(
       'description',
       'The requested SSV Logistics page URL could not be found. Browse our chemical tanker routes, safety standards, blog guides, or contact dispatch.'
     );
+    const existingCanonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (existingCanonical) {
+      existingCanonical.remove();
+    }
     return;
   }
 
