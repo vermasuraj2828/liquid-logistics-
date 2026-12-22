@@ -13,18 +13,40 @@
       name="keywords"
       content="chemical tanker logistics, liquid chemical transport, SS-316L tanker fleet"
     />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://ssv-logistics.vercel.app/" />
+    <meta property="og:type" content="website" />
     <meta property="og:site_name" content="SSV Logistics" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:url" content="https://ssv-logistics.vercel.app/" />
     <meta property="og:title" content="Chemical Tanker Logistics Western India | SSV Logistics" />
     <meta
       property="og:description"
       content="SSV Logistics provides PESO-approved SS-316L chemical tanker logistics and liquid chemical transport from JNPT and Taloja to Gujarat and Pune. Request a quote."
     />
-    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://ssv-logistics.vercel.app/src/assets/images/hero-chemical-tanker.webp"
+    />
+    <meta property="og:image:width" content="800" />
+    <meta property="og:image:height" content="600" />
+    <meta
+      property="og:image:alt"
+      content="SSV Logistics SS-316L stainless-steel chemical tanker truck for liquid chemical transport near JNPT port"
+    />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Chemical Tanker Logistics Western India | SSV Logistics" />
     <meta
       name="twitter:description"
       content="SSV Logistics provides PESO-approved SS-316L chemical tanker logistics and liquid chemical transport from JNPT and Taloja to Gujarat and Pune. Request a quote."
+    />
+    <meta
+      name="twitter:image"
+      content="https://ssv-logistics.vercel.app/src/assets/images/hero-chemical-tanker.webp"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="SSV Logistics SS-316L stainless-steel chemical tanker truck for liquid chemical transport near JNPT port"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -35,19 +57,36 @@
     <script id="ssv-structured-data" type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "SSV Logistics",
-        "description": "PESO-approved SS-316L chemical tanker logistics and liquid chemical transport across Western India.",
-        "telephone": "+91-22-4890-3140",
-        "email": "dispatch@svlogistics.in",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Plot 42, Sector 19C, Vashi",
-          "addressLocality": "Navi Mumbai",
-          "addressRegion": "Maharashtra",
-          "postalCode": "400705",
-          "addressCountry": "IN"
-        }
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://ssv-logistics.vercel.app/#organization",
+            "name": "SSV Logistics",
+            "url": "https://ssv-logistics.vercel.app/",
+            "logo": "https://ssv-logistics.vercel.app/src/assets/images/hero-chemical-tanker.webp",
+            "image": "https://ssv-logistics.vercel.app/src/assets/images/hero-chemical-tanker.webp",
+            "description": "SSV Logistics provides PESO-approved SS-316L chemical tanker logistics and liquid chemical transport from JNPT and Taloja to Gujarat and Pune.",
+            "telephone": "+91-22-4890-3140",
+            "email": "dispatch@svlogistics.in",
+            "areaServed": ["Maharashtra", "Gujarat", "India"],
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Plot 42, Sector 19C, Vashi",
+              "addressLocality": "Navi Mumbai",
+              "addressRegion": "Maharashtra",
+              "postalCode": "400705",
+              "addressCountry": "IN"
+            },
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "telephone": "+91-22-4890-3140",
+              "email": "dispatch@svlogistics.in",
+              "contactType": "customer service",
+              "areaServed": "IN",
+              "availableLanguage": ["English", "Hindi"]
+            }
+          }
+        ]
       }
     </script>
   </head>

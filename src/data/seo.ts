@@ -1,5 +1,10 @@
 import type { BlogArticle, PageId } from './logistics';
 
+export const SITE_ORIGIN = 'https://ssv-logistics.vercel.app';
+export const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/src/assets/images/hero-chemical-tanker.webp`;
+export const DEFAULT_OG_IMAGE_ALT =
+  'SSV Logistics SS-316L stainless-steel chemical tanker truck for liquid chemical transport near JNPT port';
+
 export interface FaqItem {
   question: string;
   answer: string;
@@ -12,6 +17,8 @@ export interface PageSeoConfig {
   description: string;
   mainKeyword: string;
   relatedKeywords: [string, string];
+  image?: string;
+  imageAlt?: string;
   faqs: FaqItem[];
 }
 
@@ -40,6 +47,8 @@ export const PAGE_SEO: Record<PageId, PageSeoConfig> = {
       'SSV Logistics provides PESO-approved SS-316L chemical tanker logistics and liquid chemical transport from JNPT and Taloja to Gujarat and Pune. Request a quote.',
     mainKeyword: 'chemical tanker logistics',
     relatedKeywords: ['liquid chemical transport', 'SS-316L tanker fleet'],
+    image: DEFAULT_OG_IMAGE,
+    imageAlt: DEFAULT_OG_IMAGE_ALT,
     faqs: [
       {
         question: 'Which chemical tanker logistics routes does SSV Logistics cover?',
@@ -61,6 +70,8 @@ export const PAGE_SEO: Record<PageId, PageSeoConfig> = {
       'Explore daily chemical tanker routes, capacities, and transit times on JNPT to Dahej, Vapi, and Pune bulk chemical transport corridors. Get a quote.',
     mainKeyword: 'chemical tanker routes',
     relatedKeywords: ['JNPT to Dahej tanker', 'bulk chemical transport corridors'],
+    image: DEFAULT_OG_IMAGE,
+    imageAlt: DEFAULT_OG_IMAGE_ALT,
     faqs: [
       {
         question: 'Which daily chemical tanker routes operate from JNPT and Taloja?',
@@ -82,6 +93,8 @@ export const PAGE_SEO: Record<PageId, PageSeoConfig> = {
       'Review our chemical transport safety standards using PESO approved tankers, hydrostatic valve testing, TREM kits, and live GPS tanker tracking.',
     mainKeyword: 'chemical transport safety',
     relatedKeywords: ['PESO approved tankers', 'GPS tanker tracking'],
+    image: `${SITE_ORIGIN}/src/assets/images/ss316l-tanker-manifold.webp`,
+    imageAlt: 'SSV Logistics polished SS-316L chemical tanker pressure manifold and valves',
     faqs: [
       {
         question: 'How does SSV Logistics enforce chemical transport safety standards?',
@@ -103,6 +116,8 @@ export const PAGE_SEO: Record<PageId, PageSeoConfig> = {
       'Meet SSV Logistics, a bulk chemical carrier delivering Navi Mumbai chemical logistics from Vashi and our Taloja MIDC tanker fleet with 16–30 KL capacity.',
     mainKeyword: 'bulk chemical carrier',
     relatedKeywords: ['Navi Mumbai chemical logistics', 'Taloja MIDC tanker fleet'],
+    image: `${SITE_ORIGIN}/src/assets/images/ss316l-tanker-manifold.webp`,
+    imageAlt: 'SSV Logistics Taloja MIDC tanker fleet stainless-steel valves and pressure manifold',
     faqs: [
       {
         question: 'Who is SSV Logistics and where do our operations run?',
@@ -124,6 +139,8 @@ export const PAGE_SEO: Record<PageId, PageSeoConfig> = {
       'Read the SSV Logistics chemical logistics blog for practical tanker fleet operations tips, PESO compliance guides, and Western India route intelligence.',
     mainKeyword: 'chemical logistics blog',
     relatedKeywords: ['tanker fleet operations', 'PESO compliance guides'],
+    image: `${SITE_ORIGIN}/src/assets/images/ss316l-tanker-manifold.webp`,
+    imageAlt: 'SSV Logistics SS-316L chemical tanker valves and manifold engineering guide',
     faqs: [
       {
         question: 'What topics are covered in the SSV Logistics chemical logistics blog?',
@@ -140,6 +157,8 @@ export const PAGE_SEO: Record<PageId, PageSeoConfig> = {
       'Get a chemical tanker freight quote in 2 hours. Contact our Vashi dispatch hub or Taloja yard for bulk chemical transport booking and annual contracts.',
     mainKeyword: 'chemical tanker freight quote',
     relatedKeywords: ['Vashi dispatch hub', 'bulk chemical transport booking'],
+    image: DEFAULT_OG_IMAGE,
+    imageAlt: DEFAULT_OG_IMAGE_ALT,
     faqs: [
       {
         question: 'How fast can I get a chemical tanker freight quote from Mumbai?',
@@ -154,6 +173,37 @@ export const PAGE_SEO: Record<PageId, PageSeoConfig> = {
     ],
   },
 };
+
+export function buildOrganizationSchema() {
+  return {
+    '@type': 'Organization',
+    '@id': `${SITE_ORIGIN}/#organization`,
+    name: 'SSV Logistics',
+    url: `${SITE_ORIGIN}/`,
+    logo: DEFAULT_OG_IMAGE,
+    image: DEFAULT_OG_IMAGE,
+    description: PAGE_SEO.home.description,
+    telephone: '+91-22-4890-3140',
+    email: 'dispatch@svlogistics.in',
+    areaServed: ['Maharashtra', 'Gujarat', 'India'],
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Plot 42, Sector 19C, Vashi',
+      addressLocality: 'Navi Mumbai',
+      addressRegion: 'Maharashtra',
+      postalCode: '400705',
+      addressCountry: 'IN',
+    },
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: '+91-22-4890-3140',
+      email: 'dispatch@svlogistics.in',
+      contactType: 'customer service',
+      areaServed: 'IN',
+      availableLanguage: ['English', 'Hindi'],
+    },
+  };
+}
 
 export function getPagePath(page: PageId, articleSlug?: string | null): string {
   if (page === 'blog' && articleSlug) {
@@ -253,17 +303,30 @@ export function applyDocumentSeo(
   const keywords = article
     ? [article.mainKeyword, ...article.relatedKeywords].join(', ')
     : [baseSeo.mainKeyword, ...baseSeo.relatedKeywords].join(', ');
-  const canonicalUrl = `${window.location.origin}${path}`;
+  const canonicalUrl = `${SITE_ORIGIN}${path}`;
+  const ogImage = article?.image
+    ? `${SITE_ORIGIN}${article.image}`
+    : baseSeo.image ?? DEFAULT_OG_IMAGE;
+  const ogImageAlt = article?.imageAlt ?? baseSeo.imageAlt ?? DEFAULT_OG_IMAGE_ALT;
 
   document.title = title;
   setMetaTag('meta[name="description"]', 'name', 'description', description);
   setMetaTag('meta[name="keywords"]', 'name', 'keywords', keywords);
+  setMetaTag('meta[property="og:type"]', 'property', 'og:type', article ? 'article' : 'website');
   setMetaTag('meta[property="og:site_name"]', 'property', 'og:site_name', 'SSV Logistics');
+  setMetaTag('meta[property="og:locale"]', 'property', 'og:locale', 'en_IN');
+  setMetaTag('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
   setMetaTag('meta[property="og:title"]', 'property', 'og:title', title);
   setMetaTag('meta[property="og:description"]', 'property', 'og:description', description);
-  setMetaTag('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
+  setMetaTag('meta[property="og:image"]', 'property', 'og:image', ogImage);
+  setMetaTag('meta[property="og:image:width"]', 'property', 'og:image:width', '800');
+  setMetaTag('meta[property="og:image:height"]', 'property', 'og:image:height', '600');
+  setMetaTag('meta[property="og:image:alt"]', 'property', 'og:image:alt', ogImageAlt);
+  setMetaTag('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary_large_image');
   setMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', title);
   setMetaTag('meta[name="twitter:description"]', 'name', 'twitter:description', description);
+  setMetaTag('meta[name="twitter:image"]', 'name', 'twitter:image', ogImage);
+  setMetaTag('meta[name="twitter:image:alt"]', 'name', 'twitter:image:alt', ogImageAlt);
 
   let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
   if (!canonical) {
@@ -273,16 +336,19 @@ export function applyDocumentSeo(
   }
   canonical.setAttribute('href', canonicalUrl);
 
+  const organization = buildOrganizationSchema();
   const structuredData = article
     ? {
         '@context': 'https://schema.org',
         '@graph': [
+          organization,
           {
             '@type': 'Article',
             headline: article.title,
             description: article.metaDescription,
+            image: ogImage,
             author: { '@type': 'Organization', name: 'SSV Logistics' },
-            publisher: { '@type': 'Organization', name: 'SSV Logistics' },
+            publisher: { '@id': `${SITE_ORIGIN}/#organization` },
             mainEntityOfPage: canonicalUrl,
             keywords,
           },
@@ -304,22 +370,7 @@ export function applyDocumentSeo(
     : {
         '@context': 'https://schema.org',
         '@graph': [
-          {
-            '@type': 'Organization',
-            name: 'SSV Logistics',
-            url: window.location.origin,
-            description: PAGE_SEO.home.description,
-            telephone: '+91-22-4890-3140',
-            email: 'dispatch@svlogistics.in',
-            address: {
-              '@type': 'PostalAddress',
-              streetAddress: 'Plot 42, Sector 19C, Vashi',
-              addressLocality: 'Navi Mumbai',
-              addressRegion: 'Maharashtra',
-              postalCode: '400705',
-              addressCountry: 'IN',
-            },
-          },
+          organization,
           {
             '@type': 'FAQPage',
             mainEntity: baseSeo.faqs.map((faq) => ({
