@@ -24,10 +24,32 @@ function getStoredQuote(): QuoteSubmission | null {
   }
 }
 
+const LEGACY_HASH_PAGES: Record<string, PageId> = {
+  home: 'home',
+  routes: 'routes',
+  safety: 'safety',
+  about: 'about',
+  blog: 'blog',
+  contact: 'contact',
+};
+
+function resolveInitialRoute() {
+  const hashKey = window.location.hash.replace(/^#\/?/, '').trim().toLowerCase();
+  if (window.location.pathname === '/' && hashKey in LEGACY_HASH_PAGES) {
+    const targetPage = LEGACY_HASH_PAGES[hashKey];
+    const targetPath = getPagePath(targetPage);
+    return {
+      page: targetPage,
+      articleSlug: null,
+      canonicalPath: targetPath,
+      isNotFound: false,
+    };
+  }
+  return resolveRoute(window.location.pathname, VALID_BLOG_SLUGS);
+}
+
 export default function App() {
-  const [routeState, setRouteState] = useState(() =>
-    resolveRoute(window.location.pathname, VALID_BLOG_SLUGS)
-  );
+  const [routeState, setRouteState] = useState(resolveInitialRoute);
   const [prefillRoute, setPrefillRoute] = useState('');
   const [prefillTrigger, setPrefillTrigger] = useState(0);
   const [confirmation, setConfirmation] = useState<QuoteSubmission | null>(getStoredQuote);
