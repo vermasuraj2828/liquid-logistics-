@@ -726,12 +726,15 @@ const notFoundListHtml = NAV_LINKS.map(
   (link) => `<li><a href="${escapeAttr(link.href)}">${escapeHtml(link.label)}</a></li>`
 ).join('');
 const notFoundBody = `<header><nav aria-label="Primary navigation">${notFoundNavHtml}</nav></header><main><h1>404 — This dispatch route does not exist.</h1><p>The requested SSV Logistics URL could not be found. It may have moved to a clean URL or been mistyped.</p><p><a href="${ORIGIN}/">Return Home</a> · <a href="${ORIGIN}/chemical-tanker-routes">Explore Tanker Routes</a></p><section><h2>Valid SSV Logistics pages</h2><ul>${notFoundListHtml}</ul></section><section><h2>24/7 Dispatch Help</h2><p><a href="tel:+912248903140">+91 22 4890 3140</a> · <a href="mailto:dispatch@svlogistics.in">dispatch@svlogistics.in</a></p></section></main><footer><p>© 2026 SSV Logistics · Plot 42, Sector 19C, Vashi, Navi Mumbai 400705</p></footer>`;
+const notFoundDesc =
+  'The requested SSV Logistics page URL could not be found. Browse our chemical tanker routes, safety standards, blog guides, or contact dispatch.';
 const notFoundHtml = template
   .replace(/<title>[\s\S]*?<\/title>/, '<title>404 — Page Not Found | SSV Logistics</title>')
   .replace(
     /<meta\s+name="description"\s+content="[^"]*"\s*\/>/,
-    '<meta name="description" content="The requested SSV Logistics page URL could not be found. Browse our chemical tanker routes, safety standards, blog guides, or contact dispatch." />'
+    `<meta name="description" content="${notFoundDesc}" />`
   )
+  .replace(/\s*<meta\s+name="keywords"\s+content="[^"]*"\s*\/>/, '')
   .replace(
     /<meta\s+name="robots"\s+content="[^"]*"\s*\/>/,
     '<meta name="robots" content="noindex, follow" />'
@@ -743,8 +746,16 @@ const notFoundHtml = template
     '<meta property="og:title" content="404 — Page Not Found | SSV Logistics" />'
   )
   .replace(
+    /<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/,
+    `<meta property="og:description" content="${notFoundDesc}" />`
+  )
+  .replace(
     /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/>/,
     '<meta name="twitter:title" content="404 — Page Not Found | SSV Logistics" />'
+  )
+  .replace(
+    /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/>/,
+    `<meta name="twitter:description" content="${notFoundDesc}" />`
   )
   .replace(
     /\s*<script id="ssv-structured-data" type="application\/ld\+json">[\s\S]*?<\/script>/,
