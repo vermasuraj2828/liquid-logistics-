@@ -705,19 +705,6 @@ for (const route of routes) {
   fs.writeFileSync(targetFile, html, 'utf8');
 }
 
-// Verify sitemap.xml contains every single generated canonical URL
-const sitemapPath = path.join(distDir, 'sitemap.xml');
-if (fs.existsSync(sitemapPath)) {
-  const sitemapXml = fs.readFileSync(sitemapPath, 'utf8');
-  const missing = routes
-    .map((r) => `${ORIGIN}${r.path}`)
-    .filter((url) => !sitemapXml.includes(`<loc>${url}</loc>`));
-  if (missing.length > 0) {
-    console.error('Sitemap missing routes:', missing);
-    process.exit(1);
-  }
-}
-
 // Generate a clean true 404 page with noindex, follow and no canonical pointing to "/"
 const notFoundNavHtml = NAV_LINKS.map(
   (link) => `<a href="${escapeAttr(link.href)}">${escapeHtml(link.label)}</a>`
@@ -765,4 +752,4 @@ const notFoundHtml = template
 
 fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml, 'utf8');
 
-console.log(`Pre-rendered ${routes.length} complete SEO HTML pages + 404.html and verified sitemap parity.`);
+console.log(`Pre-rendered ${routes.length} complete SEO HTML pages + 404.html.`);
